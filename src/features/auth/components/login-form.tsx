@@ -8,7 +8,7 @@ import { TextField } from "@/components/ui/form-field";
 import { Spinner } from "@/components/ui/loading";
 import { ApiError } from "@/lib/api-client";
 import { useAuth } from "../auth-provider";
-import { AuthLayout } from "./auth-layout";
+import { LoginLayout } from "./login-layout";
 
 interface LoginFieldErrors {
   email?: string;
@@ -91,7 +91,7 @@ export function LoginForm() {
   }
 
   return (
-    <AuthLayout
+    <LoginLayout
       eyebrow="Acceso"
       title="Inicia sesión"
       subtitle="Ingresa con el correo registrado en tu cuenta de Scouting.pe."
@@ -121,7 +121,12 @@ export function LoginForm() {
         </Alert>
       ) : null}
 
-      <form className="form" method="post" onSubmit={handleSubmit} noValidate>
+      <form
+        className="form loginForm"
+        method="post"
+        onSubmit={handleSubmit}
+        noValidate
+      >
         <TextField
           label="Correo electrónico"
           name="email"
@@ -146,7 +151,7 @@ export function LoginForm() {
 
         <div className="formActions">
           <button
-            className="button buttonPrimary buttonBlock"
+            className="button buttonPrimary buttonBlock loginSubmit"
             type="submit"
             disabled={isSubmitting}
           >
@@ -155,6 +160,6 @@ export function LoginForm() {
           </button>
         </div>
       </form>
-    </AuthLayout>
+    </LoginLayout>
   );
 }

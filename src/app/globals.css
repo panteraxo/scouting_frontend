@@ -416,6 +416,364 @@ a:focus-visible {
   margin-top: 14px;
 }
 
+/* Login (SCP-023) */
+
+.loginPage {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: clamp(16px, 4vw, 48px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #06182c;
+}
+
+.loginBackdrop {
+  position: fixed;
+  inset: -24px;
+  z-index: 0;
+}
+
+.loginBackdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgb(3 16 33 / 58%), rgb(4 24 48 / 38%));
+}
+
+.loginBackdropImage {
+  object-fit: cover;
+  filter: blur(10px) brightness(0.62) saturate(0.95);
+  transform: scale(1.06);
+}
+
+.loginCard {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: min(1060px, 100%);
+  min-height: clamp(500px, 74vh, 600px);
+  max-height: calc(100vh - 2 * clamp(16px, 4vw, 48px));
+  overflow: hidden;
+  border-radius: 26px;
+  background: #ffffff;
+  box-shadow: 0 30px 90px rgb(2 12 28 / 45%);
+}
+
+.loginHero {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 52px);
+  color: #ffffff;
+}
+
+.loginHeroMedia,
+.loginHeroOverlay {
+  position: absolute;
+  inset: 0;
+}
+
+.loginHeroImage {
+  object-fit: cover;
+  object-position: 50% center;
+}
+
+.loginHeroOverlay {
+  background:
+    linear-gradient(
+      180deg,
+      rgb(4 18 36 / 72%) 0%,
+      rgb(4 18 36 / 8%) 40%,
+      rgb(3 13 28 / 68%) 100%
+    ),
+    linear-gradient(90deg, rgb(2 14 31 / 25%), transparent 70%);
+}
+
+.loginHeroContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+  width: 100%;
+}
+
+.loginBrand {
+  align-self: flex-start;
+  color: #ffffff;
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.loginHeroCopy {
+  margin-top: clamp(48px, 9vh, 92px);
+}
+
+.loginHeroCopy h1 {
+  max-width: 430px;
+  font-size: clamp(2rem, 3.2vw, 2.65rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.loginHeroCopy h1 span {
+  color: #4b96ff;
+}
+
+.loginHeroCopy p {
+  max-width: 365px;
+  margin-top: 18px;
+  color: #d6e4f5;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.loginBenefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: auto 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid rgb(255 255 255 / 18%);
+  list-style: none;
+}
+
+.loginBenefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0 12px;
+  color: #dbe8f7;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.loginBenefits li + li {
+  border-left: 1px solid rgb(255 255 255 / 20%);
+}
+
+.loginBenefits li:first-child {
+  padding-left: 0;
+}
+
+.loginBenefits svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: #8fc0ff;
+}
+
+.loginPanel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: clamp(26px, 3vw, 40px) clamp(28px, 3.6vw, 52px);
+  background: #ffffff;
+}
+
+.loginTagline {
+  align-self: flex-end;
+  color: #8a99ad;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  text-align: right;
+}
+
+.loginPanelInner {
+  width: 100%;
+  max-width: 390px;
+  margin: 30px auto 0;
+}
+
+.loginEyebrow {
+  color: var(--blue);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.loginHeader {
+  margin: 8px 0 18px;
+}
+
+.loginHeader h2 {
+  color: var(--navy);
+  font-size: clamp(1.8rem, 2.6vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.loginHeader p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.loginForm {
+  gap: 13px;
+}
+
+.loginPanelInner .alert {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+}
+
+.loginForm .fieldLabel {
+  color: #1b2d46;
+  font-size: 0.82rem;
+}
+
+.loginForm .input {
+  padding: 12px 14px;
+  border-color: transparent;
+  border-radius: 10px;
+  background: #eaf2ff;
+  color: #1b2d46;
+}
+
+.loginForm .input::placeholder {
+  color: #9badc2;
+}
+
+.loginForm .input:hover:not(:disabled) {
+  border-color: transparent;
+  background: #e4eefc;
+}
+
+.loginForm .input:focus {
+  border-color: var(--blue);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgb(18 100 232 / 14%);
+}
+
+.loginForm .input[aria-invalid="true"] {
+  border-color: var(--danger);
+  background: #fff7f6;
+}
+
+.loginForm .formActions {
+  margin-top: 6px;
+}
+
+.loginSubmit {
+  min-height: 44px;
+  border-radius: 10px;
+  font-weight: 800;
+}
+
+.loginFooter {
+  width: 100%;
+  max-width: 390px;
+  margin: 20px auto 0;
+  padding-top: 14px;
+  border-top: 1px dashed #d8e2ef;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+.loginFooter a {
+  color: var(--blue);
+  font-weight: 800;
+}
+
+@media (max-width: 960px) {
+  .loginCard {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(560px, 100%);
+  }
+
+  .loginHero {
+    min-height: 240px;
+  }
+
+  .loginHeroContent {
+    gap: 18px;
+  }
+
+  .loginHeroCopy {
+    margin-top: 32px;
+  }
+
+  .loginBenefits {
+    display: none;
+  }
+
+  .loginPanelInner {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .loginPage {
+    padding: 0;
+  }
+
+  .loginCard {
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .loginHero {
+    min-height: 210px;
+    padding: 24px;
+  }
+
+  .loginBrand {
+    font-size: 1.6rem;
+  }
+
+  .loginHeroCopy {
+    margin-top: 28px;
+  }
+
+  .loginHeroCopy h1 {
+    max-width: 100%;
+    font-size: 1.75rem;
+  }
+
+  .loginHeroCopy p {
+    max-width: 100%;
+    font-size: 0.85rem;
+  }
+
+  .loginPanel {
+    padding: 26px 22px 34px;
+  }
+
+  .loginTagline {
+    font-size: 0.68rem;
+  }
+
+  .loginPanelInner {
+    margin-top: 24px;
+  }
+
+  .loginFooter {
+    margin-top: 22px;
+  }
+}
+
 /* Formularios */
 
 .form {
